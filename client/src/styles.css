@@ -1,0 +1,48 @@
+/*
+ * styles.css — Minimal “readable overlay” styling for a real-time canvas game.
+ *
+ * Design intent:
+ * - Canvas is the primary stage (visual feedback should never feel cluttered).
+ * - Overlay color subtly conveys game phase without obscuring the frame.
+ * - UI controls remain simple: start/reset/calibrate + one sensitivity slider.
+ *
+ * No frameworks:
+ * - This file intentionally uses plain CSS so the visual layer is transparent to learners.
+ */
+
+.wrap { max-width: 1000px; margin: 24px auto; font-family: 'Outfit', system-ui, sans-serif; }
+.stage { position: relative; width: 480px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border-radius: 12px; overflow: hidden; }
+.video { display: none; } /* we render to canvas */
+.canvas { width: 480px; height: 360px; background: #000; }
+.overlay { position: absolute; inset: 0; color: white; padding: 20px; pointer-events: none; transition: background 0.4s ease; }
+.overlay.green { background: radial-gradient(circle at center, rgba(0, 255, 0, 0.1) 0%, rgba(0, 0, 0, 0.4) 100%); }
+.overlay.red { background: radial-gradient(circle at center, rgba(255, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.5) 100%); }
+.overlay.eliminated { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); }
+.phase { font-size: 42px; font-weight: 900; letter-spacing: -1px; text-transform: uppercase; }
+.hud { margin-top: 12px; font-size: 14px; font-family: 'JetBrains Mono', monospace; opacity: 0.8; }
+
+.verdict-container { display: flex; gap: 24px; margin-top: 24px; animation: slideUp 0.5s ease-out; }
+.judge-panel { flex: 1; min-width: 300px; background: #1a1a1a; padding: 20px; border-radius: 16px; border: 1px solid #333; height: fit-content; }
+.freeze { flex: 0 0 480px; }
+.freeze img { width: 100%; border-radius: 12px; border: 2px solid #555; }
+
+.judge-card { margin-top: 16px; padding: 16px; border-radius: 12px; background: #222; border-left: 4px solid #666; transition: transform 0.3s ease; }
+.judge-card.moved { border-left-color: #ff4444; background: linear-gradient(90deg, #2a1111 0%, #1a1a1a 100%); }
+.judge-card.still { border-left-color: #44ff44; background: linear-gradient(90deg, #112a11 0%, #1a1a1a 100%); }
+.verdict-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 18px; }
+.confidence { font-size: 14px; color: #aaa; }
+.explanation { font-size: 15px; line-height: 1.5; color: #ddd; margin: 0; }
+
+.judging-status { display: flex; align-items: center; gap: 12px; font-style: italic; color: #888; }
+.spinner { width: 20px; height: 20px; border: 2px solid #333; border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.controls { display: flex; gap: 12px; align-items: center; margin-top: 24px; }
+button { padding: 10px 20px; border-radius: 8px; border: none; background: #333; color: white; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+button:hover:not(:disabled) { background: #444; transform: translateY(-1px); }
+button:active:not(:disabled) { transform: translateY(0); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.note { margin-top: 24px; font-size: 14px; color: #666; padding: 16px; background: #0a0a0a; border-radius: 8px; border: 1px dashed #333; }
